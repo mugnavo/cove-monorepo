@@ -7,35 +7,6 @@ import { nitro } from "nitro/vite";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
-  run: {
-    // Vite Task
-    // https://viteplus.dev/config/run
-    // https://viteplus.dev/guide/run
-    // https://viteplus.dev/guide/cache
-    tasks: {
-      build: {
-        // When deploying, use `vp run build` as the build command, not `vp build`
-        command: "cross-env NODE_ENV=production vp build",
-        cache: {
-          env: ["NITRO_PRESET", "VERCEL", "VERCEL_*", "NETLIFY", "CF_PAGES", "WORKERS_CI"],
-          input: [
-            { auto: true },
-            "!**/.output/**",
-            "!**/.vercel/**",
-            "!**/.netlify/**",
-            "!**/build/**",
-            "!**/.wrangler/**",
-            "!**/dist/**",
-            "!**/*.tsbuildinfo",
-            "!**/node_modules/.vite/**",
-            "!**/node_modules/.vite-temp/**",
-            "!**/node_modules/.nitro/**",
-          ],
-        },
-      },
-    },
-  },
-
   server: {
     port: 3000,
   },

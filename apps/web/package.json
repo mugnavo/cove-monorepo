@@ -7,6 +7,7 @@
   },
   "scripts": {
     "dev": "vp dev",
+    "build": "vp build",
     "preview": "vp preview",
     "start": "varlock run -- node .output/server/index.mjs",
     "start:e2e": "varlock run -- node .output/server/index.mjs",
@@ -47,7 +48,6 @@
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vitejs/plugin-react": "catalog:",
-    "cross-env": "catalog:",
     "nitro": "catalog:",
     "oxc-transform-react": "catalog:",
     "tailwindcss": "catalog:",

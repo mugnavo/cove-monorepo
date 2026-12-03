@@ -7,15 +7,6 @@ export default defineConfig({
     "*": "vp fmt --no-error-on-unmatched-pattern",
   },
 
-  // Vite Task
-  // https://viteplus.dev/config/run
-  // https://viteplus.dev/guide/run
-  run: {
-    cache: {
-      tasks: true,
-    },
-  },
-
   // Vitest (via Vite+) - https://viteplus.dev/guide/test
   test: {
     include: ["{apps,packages,tools}/**/*.test.{ts,tsx}"],
