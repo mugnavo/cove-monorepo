@@ -22,19 +22,19 @@ catalog:
   "@tanstack/devtools-a11y": 0.4.1
   "@tanstack/devtools-vite": 0.8.8
   "@tanstack/eslint-plugin-query": 5.108.9
-  "@tanstack/eslint-plugin-router": 1.163.0
+  "@tanstack/eslint-plugin-router": 1.163.1
   "@tanstack/react-devtools": 0.10.17
   "@tanstack/react-query": 5.108.9
   "@tanstack/react-query-devtools": 5.108.9
-  "@tanstack/react-router": 1.171.0
-  "@tanstack/react-router-devtools": 1.167.5
-  "@tanstack/react-router-ssr-query": 1.167.3
-  "@tanstack/react-start": 1.170.1
+  "@tanstack/react-router": 1.172.1
+  "@tanstack/react-router-devtools": 1.167.7
+  "@tanstack/react-router-ssr-query": 1.167.4
+  "@tanstack/react-start": 1.170.3
   "@types/node": 26.6.12
   "@types/react": 19.3.4
   "@types/react-dom": 19.3.0
   "@varlock/vite-integration": 1.5.7
-  "@vitejs/plugin-react": 6.3.1
+  "@vitejs/plugin-react": 6.4.0
   better-auth: 1.7.31
   class-variance-authority: 0.7.1
   cn: 0.5.2
@@ -42,9 +42,9 @@ catalog:
   drizzle-kit: 1.0.0-rc.6
   drizzle-orm: 1.0.0-rc.6
   evlog: 2.41.0
-  lucide-react: 1.94.0
+  lucide-react: 1.96.0
   nanoid: 6.0.2
-  nitro: 3.0.261211-rc
+  nitro: 3.0.26122300
   postgres: 4.3.0
   react: 19.3.1
   react-dom: 19.3.1
@@ -55,7 +55,7 @@ catalog:
   varlock: 1.26.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vite-plus: 1.11.1
-  oxc-transform-react: 0.163.0
+  oxc-transform-react: 0.164.0
 
 catalogMode: prefer
 
