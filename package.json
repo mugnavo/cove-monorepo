@@ -27,12 +27,12 @@
     "ui:web": "vp run --filter=@repo/web ui",
     "auth:secret": "vpx auth@latest secret",
     "auth:generate": "vp run --filter=@repo/db auth:generate",
-    "skills": "vpx skills@latest",
-    "intent": "vpx @tanstack/intent@latest"
+    "skills": "vpx skills@latest"
   },
   "devDependencies": {
     "@tanstack/eslint-plugin-query": "catalog:",
     "@tanstack/eslint-plugin-router": "catalog:",
+    "@tanstack/intent": "catalog:",
     "varlock": "catalog:",
     "vite-plus": "catalog:"
   },

@@ -23,6 +23,7 @@ catalog:
   "@tanstack/devtools-vite": 0.8.8
   "@tanstack/eslint-plugin-query": 5.108.9
   "@tanstack/eslint-plugin-router": 1.163.1
+  "@tanstack/intent": 0.5.7
   "@tanstack/react-devtools": 0.10.17
   "@tanstack/react-query": 5.108.9
   "@tanstack/react-query-devtools": 5.108.9
@@ -45,6 +46,7 @@ catalog:
   lucide-react: 1.96.0
   nanoid: 6.0.2
   nitro: 3.0.26122300
+  oxc-transform-react: 0.164.0
   postgres: 4.3.0
   react: 19.3.1
   react-dom: 19.3.1
@@ -55,7 +57,6 @@ catalog:
   varlock: 1.26.0
   vite: npm:@voidzero-dev/vite-plus-core@8.4.4001
   vite-plus: 1.11.1
-  oxc-transform-react: 0.164.0
 
 catalogMode: prefer
 
