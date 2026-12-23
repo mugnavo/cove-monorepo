@@ -1,26 +1,8 @@
 # Auth Conventions
 
-## Auth Architecture
-
-- Better Auth config lives in `packages/auth/src/auth.ts`.
-- Auth utilities are centralized in `packages/auth/src/tanstack/*`.
-- In components, prefer shared auth hooks (`useAuth`, `useAuthSuspense`) from `packages/auth/src/tanstack/hooks.ts`. These reuse the same auth data as the route loader.
-- When navigation-critical route logic under `_auth` needs auth data, read `authQueryOptions` through the existing `context.queryClient`, following `_auth/route.tsx`.
-
-## Route Guards
-
-- Protected route layout is `apps/web/src/routes/_auth/route.tsx`.
-  - It enforces auth in `beforeLoad` using TanStack Query for optimized navigation UX.
-- Guest-only route layout is `apps/web/src/routes/_guest/route.tsx`.
-  - It redirects authenticated users away from login/signup routes.
-
-## Server Functions and Mutations
-
-- Server functions can be called from both server and client code.
-  - Server call: executed directly on the server.
-  - Client call: treated as RPC and executed through an HTTP API request.
-- Treat protected server functions like protected API routes from a security perspective.
-- If a server function requires auth, always apply `authMiddleware` or `freshAuthMiddleware` from `packages/auth/src/tanstack/middleware.ts`. This applies even when called from an auth-protected route (`routes/_auth/**`).
-- Prefer `authMiddleware` by default for most cases where cached session state is acceptable; use `freshAuthMiddleware` for destructive or security-sensitive operations that require fresh session state.
-- Route-level `beforeLoad` guards protect route navigation/rendering, but they do not replace server-function authorization.
-- When auth is required, middleware-provided user context is the source of truth.
+- Better Auth config lives in `packages/auth/src/auth.ts`, with shared utilities in `packages/auth/src/tanstack/*`.
+- In components, read auth data with `useAuth` or `useAuthSuspense` from `packages/auth/src/tanstack/hooks.ts`. In loaders and `beforeLoad`, read `authQueryOptions` through `context.queryClient`, following `apps/web/src/routes/_auth/route.tsx`.
+- Put protected routes under `apps/web/src/routes/_auth/` and guest-only routes (login, signup) under `apps/web/src/routes/_guest/`.
+- Route guards only protect navigation, and server functions are directly callable over HTTP. Every server function that requires auth must apply `authMiddleware` or `freshAuthMiddleware` from `packages/auth/src/tanstack/middleware.ts`, even when called from a protected route.
+- Default to `authMiddleware`, which accepts cached session state. Use `freshAuthMiddleware` for destructive or security-sensitive operations.
+- Take the user from middleware context, never from client input.

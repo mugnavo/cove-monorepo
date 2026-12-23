@@ -1,9 +1,11 @@
 {
-  "servers": {
+  "mcpServers": {
     "better-auth": {
-      "url": "https://mcp.inkeep.com/better-auth/mcp"
+      "type": "http",
+      "url": "https://mcp.better-auth.com/mcp"
     },
     "shadcn": {
+      "type": "stdio",
       "command": "npx",
       "args": ["-y", "shadcn@latest", "mcp"]
     }
