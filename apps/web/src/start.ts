@@ -2,6 +2,7 @@ import { EvlogError, parseError } from "@repo/logger";
 import { isResponseStarted, markResponseStarted, useLogger } from "@repo/logger/nitro";
 import { createCsrfMiddleware, createMiddleware, createStart } from "@tanstack/react-start";
 import { getRequest, setResponseStatus } from "@tanstack/react-start/server";
+import { APIError } from "better-auth/api";
 import { evlogErrorHandler } from "evlog/nitro/v3";
 
 // Start turns thrown errors into responses before Nitro's error hook sees them, so record them
@@ -47,7 +48,9 @@ const serverFnLogging = createMiddleware({ type: "function" }).server(
         } else {
           log.error(error, { serverFn: serverFnMeta.name });
           // Start otherwise answers RPC failures with 200; this also gives SSR its 401/403/404.
-          setResponseStatus(parseError(error).status);
+          setResponseStatus(
+            error instanceof APIError ? error.statusCode : parseError(error).status,
+          );
         }
       }
       throw error;

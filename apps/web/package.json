@@ -26,6 +26,7 @@
     "@tanstack/react-router-ssr-query": "catalog:",
     "@tanstack/react-start": "catalog:",
     "@varlock/vite-integration": "catalog:",
+    "better-auth": "catalog:",
     "date-fns": "catalog:",
     "drizzle-orm": "catalog:",
     "evlog": "catalog:",
